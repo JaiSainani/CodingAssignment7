@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bear Hunter Ninja — Part 2</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <h1>Bear Hunter Ninja</h1>
+  <div id="results"></div>
+
+  <script>
+ 
+    var playerName = prompt("Welcome to Bear Hunter Ninja! Please enter your name to get started:");
+    alert("Hi " + playerName + "! Let's Play!!");
+
+    var playerChoice = prompt("Who are you, Bear, Ninja, or Hunter?");
+
+    var computerChoice = "Bear";
+
+    var result; 
+    switch (playerChoice) {
+      case "Bear":
+        if (computerChoice === "Bear") {
+          result = "Tie!!";
+        } else if (computerChoice === "Ninja") {
+          result = "You Win!!";        
+        } else if (computerChoice === "Hunter") {
+          result = "Computer Wins!!"; 
+        }
+        break;
+
+      case "Ninja":
+        if (computerChoice === "Bear") {
+          result = "Computer Wins!!";  
+        } else if (computerChoice === "Ninja") {
+          result = "Tie!!";
+        } else if (computerChoice === "Hunter") {
+          result = "You Win!!";        
+        }
+        break;
+
+      case "Hunter":
+        if (computerChoice === "Bear") {
+          result = "You Win!!";       
+        } else if (computerChoice === "Ninja") {
+          result = "Computer Wins!!";  
+        } else if (computerChoice === "Hunter") {
+          result = "Tie!!";
+        }
+        break;
+
+      
+    }
+
+    var line1 = playerName + " you chose " + playerChoice + "!";
+    var line2 = "The computer chose " + computerChoice + "!";
+    var line3 = result;
+
+
+    var out = document.getElementById("results");
+    out.innerHTML  = "<p>" + line1 + "</p>"
+                   + "<p>" + line2 + "</p>"
+                   + "<p>" + line3 + "</p>";
+    console.log(line1);
+    console.log("");
+    console.log(line2);
+    console.log("");
+    console.log(line3);
+  </script>
+</body>
+</html>
